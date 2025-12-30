@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业入驻申请</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/element-plus/dist/index.css">
+  <script src="https://cdn.jsdelivr.net/npm/element-plus"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .register-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    
+    .register-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+    
+    .register-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    .register-header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+    
+    .register-content {
+      padding: 40px;
+    }
+    
+    .form-section {
+      margin-bottom: 30px;
+    }
+    
+    .form-section h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .el-upload-dragger {
+      width: 100% !important;
+    }
+    
+    .form-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+      gap: 20px;
+    }
+    
+    .el-button {
+      padding: 10px 30px;
+      font-size: 16px;
+    }
+    
+    .el-alert {
+      margin-bottom: 20px;
+    }
+    
+    .success-container {
+      max-width: 500px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 12px;
+      padding: 50px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .success-icon {
+      font-size: 80px;
+      color: #67c23a;
+      margin-bottom: 20px;
+    }
+    
+    .success-container h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+    
+    .success-container p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      
+      .register-header,
+      .register-content {
+        padding: 20px;
+      }
+      
+      .form-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div v-if="showForm" class="register-container">
+      <div class="register-header">
+        <h1>企业入驻申请</h1>
+        <p>请填写以下信息完成企业入驻申请</p>
+      </div>
+      
+      <div class="register-content">
+        <el-form
+          :model="form"
+          label-width="120px"
+          :rules="rules"
+          ref="formRef"
+          class="register-form"
+        >
+          <!-- 基本信息 -->
+          <div class="form-section">
+            <h3>一、基本信息</h3>
+          </div>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="企业名称" prop="companyName">
+                <el-input v-model="form.companyName" placeholder="请输入企业名称" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="统一社会信用代码" prop="unifiedSocialCreditCode">
+                <el-input v-model="form.unifiedSocialCreditCode" placeholder="请输入统一社会信用代码" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="法定代表人" prop="legalPerson">
+                <el-input v-model="form.legalPerson" placeholder="请输入法定代表人" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="法人身份证号" prop="legalPersonIdCard">
+                <el-input v-model="form.legalPersonIdCard" placeholder="请输入法定代表人身份证号" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="联系人" prop="contactPerson">
+                <el-input v-model="form.contactPerson" placeholder="请输入联系人" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="联系电话" prop="contactPhone">
+                <el-input v-model="form.contactPhone" placeholder="请输入联系电话" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="企业地址" prop="address">
+                <el-input v-model="form.address" placeholder="请输入企业地址" type="textarea" rows="2" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="开户银行" prop="bankName">
+                <el-input v-model="form.bankName" placeholder="请输入开户银行" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="银行账号" prop="bankAccount">
+                <el-input v-model="form.bankAccount" placeholder="请输入银行账号" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="开户支行" prop="bankBranch">
+                <el-input v-model="form.bankBranch" placeholder="请输入开户支行" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          
+          <!-- 营业执照和开户许可证 -->
+          <div class="form-section">
+            <h3>二、资质文件</h3>
+          </div>
+          <el-form-item label="营业执照">
+            <el-upload
+              class="upload-demo"
+              action="#"
+              :on-change="handleBusinessLicenseChange"
+              :on-preview="handlePreview"
+              :on-remove="handleRemove"
+              :file-list="businessLicenseFiles"
+              list-type="picture"
+              :auto-upload="false"
+              accept=".jpg,.jpeg,.png,.pdf"
+            >
+              <el-button type="primary">
+                <el-icon-upload></el-icon-upload>
+                上传营业执照
+              </el-button>
+            </el-upload>
+            <el-button 
+              type="success" 
+              size="small" 
+              style="margin-left: 10px;" 
+              @click="handleOCRRecognition"
+              :disabled="businessLicenseFiles.length === 0"
+            >
+              <el-icon-magic-stick></el-icon-magic-stick>
+              自动识别
+            </el-button>
+          </el-form-item>
+          
+          <el-form-item label="开户许可证">
+            <el-upload
+              class="upload-demo"
+              action="#"
+              :on-change="handleOpeningLicenseChange"
+              :on-preview="handlePreview"
+              :on-remove="handleRemove"
+              :file-list="openingLicenseFiles"
+              list-type="picture"
+              :auto-upload="false"
+              accept=".jpg,.jpeg,.png,.pdf"
+            >
+              <el-button type="primary">
+                <el-icon-upload></el-icon-upload>
+                上传开户许可证
+              </el-button>
+            </el-upload>
+            <el-button 
+              type="success" 
+              size="small" 
+              style="margin-left: 10px;" 
+              @click="handleOpeningLicenseOCR"
+              :disabled="openingLicenseFiles.length === 0"
+            >
+              <el-icon-magic-stick></el-icon-magic-stick>
+              自动识别
+            </el-button>
+          </el-form-item>
+          
+          <!-- 公司信息 -->
+          <div class="form-section">
+            <h3>三、公司信息</h3>
+          </div>
+          <el-form-item label="公司介绍" prop="companyIntroduction">
+            <el-input 
+              v-model="form.companyIntroduction" 
+              placeholder="请输入公司介绍"
+              type="textarea" 
+              rows="4"
+            />
+          </el-form-item>
+          
+          <el-form-item label="灵活用工场景" prop="flexibleEmploymentScenario">
+            <el-input 
+              v-model="form.flexibleEmploymentScenario" 
+              placeholder="请输入灵活用工场景，例如：我司从事XX行业，我司需要将XX业务进行外包，现在需要一批从业者为我司提供服务。我司单人结算规则为什么时间节点，以什么金额或者范围或者比例进行结算。"
+              type="textarea" 
+              rows="4"
+            />
+            <el-alert
+              title="填写提示"
+              type="info"
+              :closable="false"
+              style="margin-top: 10px;"
+            >
+              我司从事XX行业，我司需要将XX业务进行外包，现在需要一批从业者为我司提供服务。我司单人结算规则为什么时间节点，以什么金额或者范围或者比例进行结算。
+            </el-alert>
+          </el-form-item>
+          
+          <el-form-item label="社保人数" prop="socialSecurityNumber">
+            <el-input v-model.number="form.socialSecurityNumber" placeholder="请输入社保人数" />
+          </el-form-item>
+          
+          <!-- 系统操作人信息 -->
+          <div class="form-section">
+            <h3>四、系统操作人信息</h3>
+          </div>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="系统操作人电话" prop="operatorPhone">
+                <el-input v-model="form.operatorPhone" placeholder="请输入系统操作人电话" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="系统操作人手机" prop="operatorMobile">
+                <el-input v-model="form.operatorMobile" placeholder="请输入系统操作人手机" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="24">
+              <el-form-item label="系统操作人邮箱" prop="operatorEmail">
+                <el-input v-model="form.operatorEmail" placeholder="请输入系统操作人邮箱" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          
+          <!-- 票目需求 -->
+          <div class="form-section">
+            <h3>五、票目需求</h3>
+          </div>
+          <el-form-item label="票目需求" prop="invoiceItemDemand">
+            <el-input 
+              v-model="form.invoiceItemDemand" 
+              placeholder="请输入票目需求"
+              type="textarea" 
+              rows="3"
+            />
+          </el-form-item>
+          
+          <el-form-item label="发票类型" prop="invoiceType">
+            <el-checkbox-group v-model="form.invoiceType">
+              <el-checkbox label="增值税专用发票">增值税专用发票</el-checkbox>
+              <el-checkbox label="增值税普通发票">增值税普通发票</el-checkbox>
+            </el-checkbox-group>
+          </el-form-item>
+          
+          <el-form-item label="是否需要资质审核" prop="needQualification">
+            <el-radio-group v-model="form.needQualification">
+              <el-radio label="0">不需要</el-radio>
+              <el-radio label="1">需要</el-radio>
+            </el-radio-group>
+          </el-form-item>
+          
+          <el-form-item 
+            label="资质要求" 
+            prop="qualificationRequirements"
+            v-if="form.needQualification === '1'"
+          >
+            <el-input 
+              v-model="form.qualificationRequirements" 
+              placeholder="请输入资质要求"
+              type="textarea" 
+              rows="3"
+            />
+          </el-form-item>
+          
+          <!-- 业务量预估 -->
+          <div class="form-section">
+            <h3>六、业务量预估</h3>
+          </div>
+          <el-form-item label="月度总体量（万元）" prop="monthlyTotalVolume">
+            <el-input v-model="form.monthlyTotalVolume" placeholder="请输入月度总体量" />
+          </el-form-item>
+          
+          <el-form-item label="每人每月收入区间（元）" prop="perPersonMonthlyIncome">
+            <el-input v-model="form.perPersonMonthlyIncome" placeholder="请输入每人每月收入区间" />
+          </el-form-item>
+          
+          <!-- 承诺 -->
+          <el-form-item prop="promise">
+            <el-checkbox v-model="form.promise">
+              我承诺以上信息真实有效，并愿意承担相应法律责任
+            </el-checkbox>
+          </el-form-item>
+          
+          <div class="form-actions">
+            <el-button type="primary" @click="handleSubmit" :loading="submitting">提交申请</el-button>
+            <el-button @click="handleReset">重置</el-button>
+          </div>
+        </el-form>
+      </div>
+    </div>
+    
+    <!-- 成功页面 -->
+    <div v-else class="success-container">
+      <div class="success-icon">
+        <el-icon-check-circle></el-icon-check-circle>
+      </div>
+      <h2>申请提交成功！</h2>
+      <p>您的企业入驻申请已成功提交，我们将尽快审核并与您联系。</p>
+      <el-button type="primary" @click="resetForm">返回重新填写</el-button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const { createApp } = Vue;
+  const { ref, reactive } = Vue;
+  const { ElMessage } = ElementPlus;
+
+  createApp({
+    setup() {
+      const formRef = ref();
+      const showForm = ref(true);
+
+      // 初始化表单数据
+      const form = reactive({
+        companyName: '',
+        unifiedSocialCreditCode: '',
+        legalPerson: '',
+        legalPersonIdCard: '',
+        contactPerson: '',
+        contactPhone: '',
+        address: '',
+        bankName: '',
+        bankAccount: '',
+        bankBranch: '',
+        companyIntroduction: '',
+        flexibleEmploymentScenario: '',
+        socialSecurityNumber: null,
+        operatorPhone: '',
+        operatorMobile: '',
+        operatorEmail: '',
+        invoiceItemDemand: '',
+        invoiceType: [],
+        needQualification: '0',
+        qualificationRequirements: '',
+        monthlyTotalVolume: '',
+        perPersonMonthlyIncome: '',
+        promise: false,
+        applicationDate: new Date().toISOString().split('T')[0]
+      });
+
+      // 文件列表
+      const businessLicenseFiles = ref([]);
+      const openingLicenseFiles = ref([]);
+
+      // 验证规则
+      const rules = reactive({
+        companyName: [
+          { required: true, message: '请输入企业名称', trigger: 'blur' }
+        ],
+        unifiedSocialCreditCode: [
+          { required: true, message: '请输入统一社会信用代码', trigger: 'blur' }
+        ],
+        legalPerson: [
+          { required: true, message: '请输入法定代表人', trigger: 'blur' }
+        ],
+        legalPersonIdCard: [
+          { required: true, message: '请输入法定代表人身份证号', trigger: 'blur' }
+        ],
+        contactPerson: [
+          { required: true, message: '请输入联系人', trigger: 'blur' }
+        ],
+        contactPhone: [
+          { required: true, message: '请输入联系电话', trigger: 'blur' }
+        ],
+        address: [
+          { required: true, message: '请输入企业地址', trigger: 'blur' }
+        ],
+        bankName: [
+          { required: true, message: '请输入开户银行', trigger: 'blur' }
+        ],
+        bankAccount: [
+          { required: true, message: '请输入银行账号', trigger: 'blur' }
+        ],
+        bankBranch: [
+          { required: true, message: '请输入开户支行', trigger: 'blur' }
+        ],
+        companyIntroduction: [
+          { required: true, message: '请输入公司介绍', trigger: 'blur' }
+        ],
+        flexibleEmploymentScenario: [
+          { required: true, message: '请输入灵活用工场景', trigger: 'blur' }
+        ],
+        socialSecurityNumber: [
+          { required: true, message: '请输入社保人数', trigger: 'blur' },
+          { type: 'number', message: '社保人数必须是数字', trigger: 'blur' }
+        ],
+        operatorPhone: [
+          { required: true, message: '请输入系统操作人电话', trigger: 'blur' }
+        ],
+        operatorMobile: [
+          { required: true, message: '请输入系统操作人手机', trigger: 'blur' }
+        ],
+        operatorEmail: [
+          { required: true, message: '请输入系统操作人邮箱', trigger: 'blur' },
+          { type: 'email', message: '请输入有效的邮箱地址', trigger: 'blur' }
+        ],
+        invoiceItemDemand: [
+          { required: true, message: '请输入票目需求', trigger: 'blur' }
+        ],
+        invoiceType: [
+          { required: true, message: '请至少选择一种发票类型', trigger: 'change' }
+        ],
+        monthlyTotalVolume: [
+          { required: true, message: '请输入月度总体量', trigger: 'blur' }
+        ],
+        perPersonMonthlyIncome: [
+          { required: true, message: '请输入每人每月收入区间', trigger: 'blur' }
+        ],
+        promise: [
+          { required: true, message: '请阅读并同意承诺书', trigger: 'change' }
+        ]
+      });
+
+      const submitting = ref(false);
+
+      // 文件上传处理方法
+      const handleBusinessLicenseChange = (file, fileList) => {
+        businessLicenseFiles.value = fileList;
+      };
+
+      const handleOpeningLicenseChange = (file, fileList) => {
+        openingLicenseFiles.value = fileList;
+      };
+
+      const handlePreview = (uploadFile) => {
+        console.log('preview file:', uploadFile);
+      };
+
+      const handleRemove = (uploadFile, uploadFiles) => {
+        console.log('remove file:', uploadFile);
+      };
+
+      // OCR识别方法
+      const handleOCRRecognition = () => {
+        if (businessLicenseFiles.value.length === 0) {
+          ElMessage.warning('请先上传营业执照');
+          return;
+        }
+        
+        ElMessage.info('正在识别营业执照信息...');
+        
+        setTimeout(() => {
+          ElMessage.success('营业执照识别成功');
+          // 模拟识别结果
+          form.companyName = '示例企业有限公司';
+          form.unifiedSocialCreditCode = '911100001234567890';
+          form.legalPerson = '张三';
+          form.address = '北京市朝阳区示例街道123号';
+        }, 1500);
+      };
+
+      const handleOpeningLicenseOCR = () => {
+        if (openingLicenseFiles.value.length === 0) {
+          ElMessage.warning('请先上传开户许可证');
+          return;
+        }
+        
+        ElMessage.info('正在识别开户许可证信息...');
+        
+        setTimeout(() => {
+          ElMessage.success('开户许可证识别成功');
+          // 模拟识别结果
+          form.bankName = '中国工商银行';
+          form.bankAccount = '1234567890123456789';
+          form.bankBranch = '北京市分行朝阳支行';
+        }, 1500);
+      };
+
+      // 提交表单
+      const handleSubmit = async () => {
+        await formRef.value.validate((valid) => {
+          if (valid) {
+            submitting.value = true;
+            
+            // 构建FormData对象
+            const formData = new FormData();
+            
+            // 添加表单字段
+            formData.append('companyName', form.companyName);
+            formData.append('unifiedSocialCreditCode', form.unifiedSocialCreditCode);
+            formData.append('legalPerson', form.legalPerson);
+            formData.append('legalPersonIdCard', form.legalPersonIdCard);
+            formData.append('contactPerson', form.contactPerson);
+            formData.append('contactPhone', form.contactPhone);
+            formData.append('address', form.address);
+            formData.append('bankName', form.bankName);
+            formData.append('bankAccount', form.bankAccount);
+            formData.append('bankBranch', form.bankBranch);
+            formData.append('companyIntroduction', form.companyIntroduction);
+            formData.append('flexibleEmploymentScenario', form.flexibleEmploymentScenario);
+            formData.append('socialSecurityNumber', form.socialSecurityNumber);
+            formData.append('operatorPhone', form.operatorPhone);
+            formData.append('operatorMobile', form.operatorMobile);
+            formData.append('operatorEmail', form.operatorEmail);
+            formData.append('invoiceItemDemand', form.invoiceItemDemand);
+            formData.append('needQualification', form.needQualification);
+            formData.append('qualificationRequirements', form.qualificationRequirements);
+            formData.append('monthlyTotalVolume', form.monthlyTotalVolume);
+            formData.append('perPersonMonthlyIncome', form.perPersonMonthlyIncome);
+            
+            // 添加发票类型（后端需要数组格式）
+            form.invoiceType.forEach(type => {
+              formData.append('invoiceType', type);
+            });
+            
+            // 添加文件
+            if (businessLicenseFiles.value.length > 0) {
+              formData.append('businessLicense', businessLicenseFiles.value[0].raw);
+            }
+            
+            if (openingLicenseFiles.value.length > 0) {
+              formData.append('openingLicense', openingLicenseFiles.value[0].raw);
+            }
+            
+            // 调用后端API
+            axios.post('/api/company/register', formData, {
+              headers: {
+                'Content-Type': 'multipart/form-data'
+              }
+            })
+            .then(response => {
+              ElMessage.success(response.data || '申请提交成功！');
+              showForm.value = false;
+            })
+            .catch(error => {
+              console.error('提交失败:', error);
+              ElMessage.error(error.response?.data || '提交失败，请稍后重试');
+            })
+            .finally(() => {
+              submitting.value = false;
+            });
+          }
+        });
+      };
+
+      // 重置表单
+      const handleReset = () => {
+        formRef.value.resetFields();
+        businessLicenseFiles.value = [];
+        openingLicenseFiles.value = [];
+      };
+
+      // 返回重新填写
+      const resetForm = () => {
+        showForm.value = true;
+        handleReset();
+      };
+
+      return {
+        formRef,
+        form,
+        rules,
+        submitting,
+        businessLicenseFiles,
+        openingLicenseFiles,
+        showForm,
+        handleBusinessLicenseChange,
+        handleOpeningLicenseChange,
+        handlePreview,
+        handleRemove,
+        handleOCRRecognition,
+        handleOpeningLicenseOCR,
+        handleSubmit,
+        handleReset,
+        resetForm
+      };
+    }
+  }).use(ElementPlus).mount('#app');
+</script>
+</body>
+</html>

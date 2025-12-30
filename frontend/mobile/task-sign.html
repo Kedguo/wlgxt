@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>任务详情</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            padding-bottom: 80px;
+        }
+        
+        /* 页面基础样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            padding-bottom: 80px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* 头部导航栏样式 */
+        .header {
+            background-color: #ffffff;
+            color: #333;
+            padding: 14px 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            flex: 1;
+            margin: 0;
+        }
+        
+        .back-button {
+            position: absolute;
+            left: 16px;
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* 内容容器样式 */
+        .container {
+            background-color: white;
+            margin: 12px;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 320px) {
+            .container {
+                margin: 8px;
+                padding: 14px;
+            }
+        }
+        
+        @media (min-width: 414px) {
+            .container {
+                margin: 16px;
+                padding: 20px;
+            }
+        }
+        
+        /* 任务名称样式 */
+        .task-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        
+        /* 信息项样式 */
+        .info-item {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            align-items: flex-start;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            width: 85px;
+            flex-shrink: 0;
+        }
+        
+        .info-value {
+            font-size: 14px;
+            color: #333;
+            flex: 1;
+            line-height: 1.5;
+        }
+        
+        /* 任务内容区域样式 */
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        
+        .task-content {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .task-content p {
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .task-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* 底部按钮区域样式 */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            padding: 16px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* 认领并签约按钮样式 */
+        .btn-primary {
+            flex: 1;
+            padding: 15px;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #007aff;
+            color: white;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,122,255,0.3);
+        }
+        
+        .btn-primary:active {
+            background-color: #0051d5;
+            box-shadow: 0 1px 4px rgba(0,122,255,0.2);
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="#" class="back-button" onclick="window.history.back()">< 返回首页</a>
+        <h1>任务详情</h1>
+    </div>
+    <div class="container">
+        <h2 class="task-name">房源推广</h2>
+        <div class="info-item">
+            <span class="info-label">任务时间</span>
+            <span class="info-value">长期有效</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">所属行业</span>
+            <span class="info-value">人力资源服务</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">任务金额</span>
+            <span class="info-value">¥2000 - ¥90000</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">任务委托方</span>
+            <span class="info-value">驻马店智雅人力资源有限公司</span>
+        </div>
+    </div>
+    <div class="container">
+        <h3 class="section-title">任务内容</h3>
+        <div class="task-content">
+            <p>任务职责：</p>
+            <p>1.对项目的房屋进行宣传及客户推荐</p>
+            <p>任务要求：</p>
+            <p>1.客户到访前提前30分钟报备，客户以直系亲属关联人名义购买的电视为有效推荐客户</p>
+        </div>
+    </div>
+    <div class="footer">
+        <button class="btn-primary" id="btnClaimAndSign">认领并签约</button>
+    </div>
+    <script>
+        // 根据URL参数获取任务ID等信息
+        function getUrlParams() {
+            const params = {};
+            const queryString = window.location.search.substring(1);
+            const pairs = queryString.split('&');
+            for (let pair of pairs) {
+                const [key, value] = pair.split('=');
+                params[decodeURIComponent(key)] = decodeURIComponent(value || '');
+            }
+            return params;
+        }
+        
+        // 认领并签约按钮事件处理
+        document.getElementById('btnClaimAndSign').addEventListener('click', function() {
+            // 获取任务ID
+            const params = getUrlParams();
+            const taskId = params.taskId || 'default_task_id';
+            
+            // 这里应该调用API进行任务认领和签约
+            // 模拟API调用
+            alert('正在处理认领并签约，请稍候...');
+            
+            // 模拟成功响应
+            setTimeout(function() {
+                alert('认领并签约成功！');
+                // 可以重定向到任务列表或其他页面
+                // window.location.href = 'task-list.html';
+            }, 1000);
+        });
+        
+        // 页面加载时初始化
+        window.onload = function() {
+            const params = getUrlParams();
+            if (params.taskId) {
+                console.log('任务ID:', params.taskId);
+                // 这里可以根据taskId从服务器获取任务详情并更新页面
+                // 模拟异步获取任务数据
+                // fetchTaskDetails(params.taskId);
+            }
+        };
+        
+        // 模拟从服务器获取任务详情的函数
+        function fetchTaskDetails(taskId) {
+            // 实际项目中应该使用fetch或axios等发起API请求
+            console.log('从服务器获取任务ID为', taskId, '的详情');
+            // 模拟API响应并更新页面内容
+        }
+    </script>
+</body>
+</html>
